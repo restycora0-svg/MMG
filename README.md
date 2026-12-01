@@ -18,7 +18,7 @@ The CSV needs at least:
 - `price`: quoted price as a decimal number
 
 The last digit is derived from the price rounded to two decimal places:
-`int(round(price * 100)) % 10`.
+`price_to_digit` uses explicit decimal ROUND_HALF_UP rounding to two decimal places. If the platform supplies `last_digit`, the importer uses that field instead.
 
 Check this against the platform's exact displayed-price rounding rule before trusting any analysis. If the platform provides an explicit `last_digit` field, include it; the importer will prefer it.
 
@@ -52,6 +52,6 @@ timestamp,symbol,price
 
 ## Project structure
 - `app.py`: Streamlit dashboard.
-- `mmg/analysis.py`: digit statistics and simple backtests.
-- `mmg/data.py`: CSV loading and digit derivation.
+- `mmg/analysis.py`: digit statistics, transition analysis, confidence intervals and chronological walk-forward benchmarks.
+- `mmg/data.py`: CSV validation, timestamp handling and digit derivation.
 - `tests/`: basic unit tests.
